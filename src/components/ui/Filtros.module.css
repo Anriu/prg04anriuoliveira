@@ -1,0 +1,4 @@
+.filtros { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 20px; }
+.chip { height: 34px; padding: 0 16px; border: none; border-radius: var(--raio-total); background: var(--fundo); box-shadow: var(--sombra-relevo-p); color: var(--texto-secundario); font-size: 13px; cursor: pointer; }
+.chip:hover { color: var(--texto); }
+.ativo, .ativo:hover { color: var(--marca-verde); font-weight: 500; box-shadow: var(--sombra-afundado-p); }

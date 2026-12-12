@@ -1,0 +1,20 @@
+.moldura { padding: 16px; border-radius: var(--raio-xg); background: var(--fundo); box-shadow: var(--sombra-relevo-g); overflow-x: auto; }
+.tabela { width: 100%; border-collapse: collapse; font-size: 14px; }
+.tabela th { padding: 12px 14px; background: var(--fundo-tint); font-size: 11px; font-weight: 500; letter-spacing: .04em; text-transform: uppercase; color: var(--texto-secundario); text-align: left; }
+.tabela th:first-child { border-radius: var(--raio-m) 0 0 var(--raio-m); }
+.tabela th:last-child { border-radius: 0 var(--raio-m) var(--raio-m) 0; }
+.tabela td { padding: 12px 14px; border-bottom: 1px solid var(--fundo-tint); vertical-align: middle; }
+.tabela tr:last-child td { border-bottom: none; }
+.acoes { text-align: right; white-space: nowrap; }
+@media (max-width: 760px) {
+  .moldura { padding: 8px; }
+  .tabela thead { display: none; }
+  .tabela, .tabela tbody, .tabela tr, .tabela td { display: block; width: 100%; }
+  .tabela tr { padding: 12px 8px; border-bottom: 1px solid var(--fundo-tint); }
+  .tabela tr:last-child { border-bottom: none; }
+  .tabela td { display: flex; justify-content: space-between; gap: 12px; padding: 4px 0; border: none; text-align: right; }
+  .tabela td::before { content: attr(data-rotulo); color: var(--texto-secundario); font-size: 12px; text-align: left; }
+  .tabela td:first-child { justify-content: flex-start; text-align: left; margin-bottom: 4px; }
+  .tabela td:first-child::before { display: none; }
+  .acoes { justify-content: flex-end !important; }
+}

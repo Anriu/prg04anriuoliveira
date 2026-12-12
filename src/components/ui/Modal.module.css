@@ -1,0 +1,10 @@
+.modal { width: calc(100% - 32px); max-height: calc(100vh - 32px); padding: 0; border: none; border-radius: var(--raio-xg); background: var(--fundo); box-shadow: var(--sombra-relevo-g); color: var(--texto); }
+.modal::backdrop { background: rgb(20 30 24 / 55%); }
+.corpo { display: flex; flex-direction: column; gap: 16px; padding: 28px; }
+.cabecalho { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.cabecalho h2 { font-size: 22px; }
+.fechar { width: 36px; height: 36px; display: grid; place-items: center; border: none; border-radius: var(--raio-m); background: var(--fundo); box-shadow: var(--sombra-relevo-p); color: var(--texto-secundario); cursor: pointer; }
+.fechar:hover { color: var(--texto); }
+.descricao { margin-top: -6px; color: var(--texto-secundario); font-size: 14px; }
+.rodape { display: flex; justify-content: flex-end; gap: 12px; margin-top: 4px; flex-wrap: wrap; }
+@media (max-width: 640px) { .corpo { padding: 20px; } }

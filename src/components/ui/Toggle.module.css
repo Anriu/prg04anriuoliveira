@@ -1,0 +1,8 @@
+.toggle { display: inline-flex; align-items: center; gap: 10px; cursor: pointer; font-size: 14px; }
+.toggle input { position: absolute; opacity: 0; pointer-events: none; }
+.trilho { position: relative; width: 44px; height: 26px; border-radius: var(--raio-total); background: var(--fundo); box-shadow: var(--sombra-afundado-p); transition: background-color .2s; flex: none; }
+.trilho::after { content: ''; position: absolute; top: 3px; left: 3px; width: 20px; height: 20px; border-radius: 50%; background: var(--fundo-elevado); box-shadow: var(--sombra-relevo-p); transition: transform .2s; }
+.toggle input:checked + .trilho { background: var(--marca-verde); }
+.toggle input:checked + .trilho::after { transform: translateX(18px); }
+.toggle input:focus-visible + .trilho { outline: 3px solid var(--marca-verde-vivo); outline-offset: 2px; }
+.toggle input:disabled + .trilho { opacity: .5; }

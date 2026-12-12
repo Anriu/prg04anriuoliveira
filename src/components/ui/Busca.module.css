@@ -1,0 +1,4 @@
+.busca { display: flex; align-items: center; gap: 8px; width: 240px; height: 40px; padding: 0 14px; border-radius: var(--raio-g); background: var(--fundo); box-shadow: var(--sombra-afundado); color: var(--texto-secundario); }
+.busca input { flex: 1; min-width: 0; border: none; background: transparent; font-size: 14px; outline: none; }
+.busca:focus-within { box-shadow: var(--sombra-afundado-p), 0 0 0 3px var(--marca-verde-claro); }
+@media (max-width: 640px) { .busca { width: 100%; } }

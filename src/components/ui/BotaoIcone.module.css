@@ -1,0 +1,4 @@
+.botao { width: 36px; height: 36px; display: inline-grid; place-items: center; margin-left: 8px; border: none; border-radius: var(--raio-m); background: var(--fundo); box-shadow: var(--sombra-relevo-p); color: var(--texto-secundario); cursor: pointer; transition: color .15s, box-shadow .15s; }
+.botao:hover { color: var(--marca-verde); }
+.botao:active { box-shadow: var(--sombra-afundado-p); }
+.perigo:hover { color: var(--perigo); }

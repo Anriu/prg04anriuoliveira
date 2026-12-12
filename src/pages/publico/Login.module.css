@@ -9,10 +9,13 @@
 .cartao { display: flex; flex-direction: column; gap: 18px; padding: 44px 48px; border-radius: var(--raio-xg); background: var(--fundo); box-shadow: var(--sombra-relevo-g); }
 .cartao h2 { font-size: 30px; }
 .dica { margin-top: -6px; color: var(--texto-secundario); font-size: 14px; }
-.esqueci { font-size: 13px; color: var(--texto-secundario); }
+.esqueci { align-self: flex-start; font-size: 14px; font-weight: 500; color: var(--marca-verde); }
+.esqueci:hover { text-decoration: underline; }
 @media (max-width: 960px) {
   .pagina { grid-template-columns: 1fr; gap: 24px; padding: 24px 16px; }
   .apresentacao h1 { font-size: 28px; margin: 16px 0 8px; }
   .perfis { display: none; }
   .cartao { padding: 28px 22px; }
 }
+.criar { text-align: center; font-size: 14px; color: var(--texto-secundario); }
+.criar a { font-weight: 600; }

@@ -1,0 +1,2 @@
+.paginacao { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 20px; font-size: 13px; color: var(--texto-secundario); flex-wrap: wrap; }
+.botoes { display: flex; gap: 8px; flex-wrap: wrap; }

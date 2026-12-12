@@ -1,0 +1,6 @@
+/* Estilos comuns das telas de lista (Usuários, Pessoas...). */
+.nomeComAvatar { display: flex; align-items: center; gap: 12px; font-weight: 500; }
+.formulario { display: flex; flex-direction: column; gap: 14px; }
+.grade2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.linhaToggle { display: flex; justify-content: space-between; align-items: center; font-size: 14px; }
+@media (max-width: 560px) { .grade2 { grid-template-columns: 1fr; } }

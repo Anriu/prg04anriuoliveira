@@ -53,7 +53,12 @@ function SiteLayout() {
             {sessao ? (
               <Botao para="/app">Minha área</Botao>
             ) : (
-              <Botao para="/login">Entrar</Botao>
+              <>
+                <Botao tipo="soft" para="/cadastro" className={estilos.criarConta}>
+                  Criar conta
+                </Botao>
+                <Botao para="/login">Entrar</Botao>
+              </>
             )}
             <button
               type="button"

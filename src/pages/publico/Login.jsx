@@ -1,6 +1,6 @@
 /** Login real: POST /auth/login. Depois manda para a área do perfil (ou para onde o usuário tentou ir). */
 import { useState } from 'react';
-import { Navigate, useLocation, useNavigate } from 'react-router-dom';
+import { Link, Navigate, useLocation, useNavigate } from 'react-router-dom';
 import { Aviso, Botao, Campo, IconeCirculo, Logo } from '../../components/ui';
 import { useAuth } from '../../context/AuthContext';
 import useTituloPagina from '../../hooks/useTituloPagina';
@@ -67,15 +67,20 @@ function Login() {
 
       <form className={estilos.cartao} onSubmit={enviar} noValidate>
         <h2>Entrar</h2>
-        <p className={estilos.dica}>Use o login e a senha fornecidos pela coordenação da banda.</p>
+        <p className={estilos.dica}>Use o e-mail e a senha da sua conta.</p>
         {local.state?.aviso && <Aviso>{local.state.aviso}</Aviso>}
         {erroGeral && <Aviso tipo="erro">{erroGeral}</Aviso>}
         <Campo rotulo="Login (e-mail)" name="login" type="email" autoComplete="username" placeholder="voce@f25.com" value={form.login} onChange={mudar} erro={erros.login} />
         <Campo rotulo="Senha" name="senha" type="password" autoComplete="current-password" placeholder="••••••••" value={form.senha} onChange={mudar} erro={erros.senha} />
-        <p className={estilos.esqueci}>Esqueceu a senha? Fale com a coordenação.</p>
+        <Link to="/esqueci-senha" className={estilos.esqueci}>
+          Esqueci minha senha
+        </Link>
         <Botao type="submit" tamanho="g" larguraTotal carregando={enviando}>
           Entrar
         </Botao>
+        <p className={estilos.criar}>
+          Ainda não tem conta? <Link to="/cadastro">Criar conta</Link>
+        </p>
         <Botao tipo="ghost" para="/" larguraTotal>
           Voltar ao site
         </Botao>
