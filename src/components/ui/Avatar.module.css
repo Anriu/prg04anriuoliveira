@@ -1,0 +1,5 @@
+.avatar {
+  flex: none; display: grid; place-items: center; border-radius: var(--raio-total);
+  background: var(--marca-verde-claro); color: var(--marca-verde); font-family: var(--fonte-titulo); font-weight: 600;
+  box-shadow: var(--sombra-relevo-p); border: 2px solid var(--fundo-elevado);
+}

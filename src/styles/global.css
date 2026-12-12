@@ -1,0 +1,123 @@
+@charset "UTF-8";
+
+/* =====================================================================
+   CSS GLOBAL — Filarmônica 25 de Fevereiro
+   ---------------------------------------------------------------------
+   Tokens do protótipo Soft UI (Figma "Filarmonicas", página UI Kit).
+   Os componentes consomem só as variáveis semânticas; para outra
+   filarmônica da Rede MGA basta trocar os valores de --marca-*.
+   Breakpoints: até 760px celular; acima disso tablet/desktop.
+   ===================================================================== */
+:root {
+  /* Marca F25 */
+  --marca-verde: #0b7a22;          /* ações principais (contraste AA com branco) */
+  --marca-verde-hover: #086a1d;
+  --marca-verde-pressionado: #065a18;
+  --marca-verde-vivo: #15bc36;     /* lira e anel de foco */
+  --marca-verde-claro: #d3eeda;
+  --marca-amarelo: #f5c400;        /* destaque (sempre com texto escuro) */
+  --marca-amarelo-hover: #e3b500;
+
+  /* Superfícies neutras */
+  --fundo: #e9eeea;
+  --fundo-tint: #dfe6e1;
+  --fundo-tint-forte: #cfd8d2;
+  --fundo-elevado: #f8fbf9;
+
+  /* Texto */
+  --texto: #1a1a1a;
+  --texto-secundario: #5f6b63;
+  --texto-desabilitado: #98a39c;
+  --texto-sobre-verde: #ffffff;
+
+  /* Estados */
+  --perigo: #b3261e;
+  --perigo-claro: #f6d9d6;
+  --info: #1f5faf;
+  --info-claro: #d8e5f5;
+
+  /* Sombras neumórficas */
+  --sombra-relevo-g: -10px -10px 24px rgba(255, 255, 255, 0.9), 10px 10px 24px rgba(159, 174, 164, 0.55);
+  --sombra-relevo: -6px -6px 14px rgba(255, 255, 255, 0.9), 6px 6px 14px rgba(159, 174, 164, 0.5);
+  --sombra-relevo-p: -3px -3px 8px rgba(255, 255, 255, 0.85), 3px 3px 8px rgba(159, 174, 164, 0.45);
+  --sombra-afundado: inset 4px 4px 8px rgba(159, 174, 164, 0.5), inset -4px -4px 8px rgba(255, 255, 255, 0.9);
+  --sombra-afundado-p: inset 2px 2px 4px rgba(159, 174, 164, 0.45), inset -2px -2px 4px rgba(255, 255, 255, 0.85);
+  --sombra-colorida: -4px -4px 10px rgba(255, 255, 255, 0.8), 5px 5px 12px rgba(11, 122, 34, 0.35);
+
+  /* Raios e espaços */
+  --raio-p: 4px;
+  --raio-m: 8px;
+  --raio-g: 12px;
+  --raio-xg: 16px;
+  --raio-total: 999px;
+
+  --fonte-titulo: 'Poppins', system-ui, sans-serif;
+  --fonte-texto: 'Work Sans', system-ui, sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: var(--fundo);
+  color: var(--texto);
+  font-family: var(--fonte-texto);
+  font-size: 16px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--fonte-titulo);
+  margin: 0;
+  line-height: 1.2;
+}
+
+h1 { font-size: clamp(2rem, 4vw, 2.5rem); font-weight: 700; }
+h2 { font-size: clamp(1.5rem, 3vw, 2rem); font-weight: 700; }
+h3 { font-size: 1.5rem; font-weight: 700; }
+h4 { font-size: 1.125rem; font-weight: 700; }
+
+p { margin: 0; }
+
+a {
+  color: var(--marca-verde);
+  text-decoration: none;
+}
+
+a:not([class]):hover { text-decoration: underline; }
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 3px solid var(--marca-verde-vivo);
+  outline-offset: 2px;
+}
+
+.texto-secundario { color: var(--texto-secundario); }
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* Largura do conteúdo das páginas públicas (1200px como no protótipo de 1440). */
+.container { width: 100%; max-width: 1232px; margin-inline: auto; padding-inline: 16px; }

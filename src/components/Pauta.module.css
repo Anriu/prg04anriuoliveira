@@ -1,0 +1,7 @@
+.moldura { position: relative; height: 120px; border-radius: var(--raio-g); background: var(--fundo); box-shadow: var(--sombra-afundado); overflow: hidden; }
+.pauta { position: absolute; inset: 0; width: 100%; height: 100%; }
+.pauta line { stroke: #8e9a92; stroke-width: .5; vector-effect: non-scaling-stroke; }
+.pauta .barra { stroke: #5f6b63; }
+.compasso { position: absolute; left: 4%; top: 50%; transform: translateY(-50%); display: flex; flex-direction: column; line-height: .95; font-family: var(--fonte-titulo); font-weight: 700; font-size: 28px; color: var(--marca-verde); }
+.nota { position: absolute; width: 16px; height: 12px; margin: -6px 0 0 -8px; border-radius: 50%; background: var(--marca-verde-vivo); transform: rotate(-20deg); }
+.nota::after { content: ''; position: absolute; right: 0; bottom: 5px; width: 2px; height: 30px; background: var(--marca-verde-vivo); transform: rotate(20deg); transform-origin: bottom; }

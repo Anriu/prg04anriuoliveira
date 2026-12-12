@@ -1,0 +1,8 @@
+.logo { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; color: inherit; }
+.circulo {
+  width: 40px; height: 40px; border-radius: var(--raio-total); display: grid; place-items: center;
+  background: var(--fundo); box-shadow: var(--sombra-relevo-p);
+}
+.nome { display: flex; flex-direction: column; line-height: 1.15; }
+.nome small { font-size: 11px; color: var(--texto-secundario); }
+.nome strong { font-family: var(--fonte-titulo); font-size: 14px; font-weight: 600; color: var(--marca-verde); }

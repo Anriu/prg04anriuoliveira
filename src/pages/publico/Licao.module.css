@@ -1,0 +1,14 @@
+.pagina { display: grid; grid-template-columns: 268px 1fr; gap: 32px; padding-block: 24px; align-items: start; }
+.principal { min-width: 0; display: flex; flex-direction: column; gap: 20px; }
+.principal h1 { font-size: 34px; }
+.migalhas { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--texto-secundario); }
+.migalhas a { color: var(--texto-secundario); }
+.migalhas span { color: var(--marca-verde); font-weight: 500; }
+.meta { display: flex; align-items: center; gap: 12px; font-size: 13px; color: var(--texto-secundario); }
+.meta span { display: flex; align-items: center; gap: 6px; }
+.rodape { display: flex; justify-content: space-between; gap: 16px; margin-top: 8px; font-family: var(--fonte-titulo); font-weight: 600; font-size: 14px; }
+@media (max-width: 960px) {
+  .pagina { grid-template-columns: 1fr; }
+  .lateral { order: 2; }
+  .principal h1 { font-size: 26px; }
+}

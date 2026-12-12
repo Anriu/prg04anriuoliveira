@@ -1,6 +1,6 @@
 import { useEffect } from 'react';
 
-const NOME_SITE = 'Portal da Filarmônica';
+const NOME_SITE = 'Filarmônica 25 de Fevereiro';
 
 /**
  * Define o <title> do documento para a rota atual.

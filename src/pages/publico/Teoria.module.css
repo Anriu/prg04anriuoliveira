@@ -1,0 +1,13 @@
+.pagina { padding-block: 32px; }
+.pagina h1 { margin: 12px 0 8px; font-size: 34px; }
+.intro { max-width: 640px; color: var(--texto-secundario); }
+.progresso { display: flex; flex-direction: column; gap: 10px; max-width: 420px; margin-top: 24px; font-size: 14px; }
+.progresso strong { color: var(--marca-verde); }
+.grade { list-style: none; padding: 0; margin: 32px 0 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 24px; }
+.licao { height: 100%; display: flex; flex-direction: column; gap: 6px; padding: 20px; border-radius: var(--raio-xg); background: var(--fundo); box-shadow: var(--sombra-relevo-g); color: var(--texto); text-decoration: none; transition: transform .15s; }
+.licao:hover { transform: translateY(-2px); }
+.topo { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+.licao small { color: var(--texto-secundario); font-size: 12px; }
+.licao strong { font-family: var(--fonte-titulo); font-size: 17px; font-weight: 600; }
+.tempo { display: flex; align-items: center; gap: 6px; margin-top: auto; padding-top: 8px; font-size: 13px; color: var(--texto-secundario); }
+@media (max-width: 640px) { .pagina h1 { font-size: 26px; } }

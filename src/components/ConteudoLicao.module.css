@@ -1,0 +1,8 @@
+.conteudo { display: flex; flex-direction: column; gap: 16px; font-size: 16px; line-height: 1.6; color: var(--texto-secundario); }
+.conteudo h2 { margin-top: 12px; font-size: 20px; color: var(--texto); }
+.conteudo ul { margin: 0; padding-left: 22px; display: flex; flex-direction: column; gap: 6px; }
+.exemplo { margin: 8px 0; padding: 24px; border-radius: var(--raio-xg); background: var(--fundo); box-shadow: var(--sombra-relevo-g); }
+.exemplo figcaption { margin-bottom: 14px; font-family: var(--fonte-titulo); font-weight: 600; color: var(--texto); }
+.legenda { display: flex; gap: 24px; flex-wrap: wrap; margin-top: 16px; font-size: 14px; }
+.legenda span { display: flex; align-items: center; gap: 10px; }
+.legenda b { width: 30px; height: 30px; display: grid; place-items: center; border-radius: 50%; background: var(--marca-verde-claro); color: var(--marca-verde); font-family: var(--fonte-titulo); }

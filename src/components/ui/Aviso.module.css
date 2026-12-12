@@ -1,0 +1,6 @@
+.aviso { display: flex; align-items: center; gap: 12px; padding: 12px 16px; border-radius: var(--raio-g); font-size: 13px; }
+.aviso > svg { flex: none; }
+.texto { flex: 1; }
+.info, .bloqueio { background: var(--info-claro); color: var(--info); }
+.erro { background: var(--perigo-claro); color: var(--perigo); }
+.sucesso { background: var(--marca-verde-claro); color: var(--marca-verde); }

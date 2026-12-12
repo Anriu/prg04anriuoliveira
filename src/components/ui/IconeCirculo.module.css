@@ -1,0 +1,1 @@
+.circulo { flex: none; display: grid; place-items: center; border-radius: var(--raio-total); background: var(--fundo); color: var(--marca-verde); box-shadow: var(--sombra-relevo-p); }

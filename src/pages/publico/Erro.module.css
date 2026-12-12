@@ -1,0 +1,6 @@
+.pagina { min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; padding: 24px; text-align: center; }
+.icone { width: 96px; height: 96px; display: grid; place-items: center; border-radius: 50%; background: var(--fundo); box-shadow: var(--sombra-relevo-g); color: var(--marca-verde); margin-bottom: 12px; }
+.codigo { font-family: var(--fonte-titulo); font-weight: 700; font-size: 56px; color: var(--marca-verde-claro); line-height: 1; text-shadow: 0 1px 0 #fff; }
+.pagina h1 { font-size: 28px; }
+.pagina p { max-width: 420px; color: var(--texto-secundario); }
+.botoes { display: flex; gap: 12px; margin-top: 12px; flex-wrap: wrap; justify-content: center; }

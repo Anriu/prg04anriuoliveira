@@ -1,24 +1,18 @@
-import PropTypes from 'prop-types';
-import { Navigate, useLocation } from 'react-router-dom';
-
 /**
- * Guarda de rota para áreas autenticadas.
- * Sem sessão, redireciona para /login preservando a rota de origem em `state`,
- * para que o usuário volte a ela após autenticar.
+ * Guarda de rota: sem sessão manda para o login; com perfil fora da lista, para o 403.
+ * A API também barra o acesso; isto só evita mostrar telas que o perfil não pode usar.
  */
-function RotaProtegida({ estaAutenticado, children }) {
-  const location = useLocation();
+import PropTypes from 'prop-types';
+import { Navigate, Outlet, useLocation } from 'react-router-dom';
+import { useAuth } from '../context/AuthContext';
 
-  if (!estaAutenticado) {
-    return <Navigate to="/login" replace state={{ origem: location.pathname }} />;
-  }
-
-  return children;
+function RotaProtegida({ perfis }) {
+  const { sessao } = useAuth();
+  const local = useLocation();
+  if (!sessao) return <Navigate to="/login" replace state={{ de: local.pathname }} />;
+  if (perfis && !perfis.includes(sessao.perfil)) return <Navigate to="/acesso-negado" replace />;
+  return <Outlet />;
 }
 
-RotaProtegida.propTypes = {
-  estaAutenticado: PropTypes.bool.isRequired,
-  children: PropTypes.node.isRequired,
-};
-
+RotaProtegida.propTypes = { perfis: PropTypes.arrayOf(PropTypes.string) };
 export default RotaProtegida;

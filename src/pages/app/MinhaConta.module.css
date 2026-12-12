@@ -1,0 +1,11 @@
+.grade { display: grid; grid-template-columns: minmax(280px, 380px) 1fr; gap: 24px; align-items: start; }
+.identidade { display: flex; align-items: center; gap: 14px; margin-bottom: 20px; }
+.identidade div { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; }
+.identidade strong { font-family: var(--fonte-titulo); font-size: 18px; font-weight: 600; }
+.dados { display: grid; grid-template-columns: auto 1fr; gap: 14px 16px; margin: 0; font-size: 14px; }
+.dados dt { color: var(--texto-secundario); }
+.dados dd { margin: 0; text-align: right; font-weight: 500; overflow-wrap: anywhere; }
+.senha { display: flex; flex-direction: column; gap: 16px; }
+.senha header { margin-bottom: 0; }
+.acoes { display: flex; justify-content: flex-end; }
+@media (max-width: 900px) { .grade { grid-template-columns: 1fr; } }

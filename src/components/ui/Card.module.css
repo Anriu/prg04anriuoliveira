@@ -1,0 +1,4 @@
+.card { background: var(--fundo); border-radius: var(--raio-xg); box-shadow: var(--sombra-relevo-g); padding: 24px; }
+.cabecalho { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 16px; }
+.cabecalho h2 { font-size: 17px; }
+@media (max-width: 640px) { .card { padding: 18px; border-radius: var(--raio-g); } }

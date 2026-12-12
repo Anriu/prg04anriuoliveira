@@ -1,0 +1,2 @@
+.trilho { height: 8px; border-radius: var(--raio-total); background: var(--fundo); box-shadow: var(--sombra-afundado-p); overflow: hidden; }
+.trilho span { display: block; height: 100%; border-radius: inherit; background: var(--marca-verde); transition: width .3s; }

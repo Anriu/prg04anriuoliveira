@@ -13,3 +13,7 @@ npm-debug.log*
 
 # Variáveis de ambiente locais
 .env*.local
+
+# Variáveis locais (o endereço da API vai em .env.local)
+.env.local
+.env.*.local

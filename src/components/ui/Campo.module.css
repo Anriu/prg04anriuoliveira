@@ -1,0 +1,15 @@
+.campo { display: flex; flex-direction: column; gap: 6px; }
+.campo label { font-size: 13px; font-weight: 500; }
+.controle {
+  width: 100%; min-height: 44px; padding: 10px 14px; border: 1px solid transparent; border-radius: var(--raio-g);
+  background: var(--fundo); box-shadow: var(--sombra-afundado); font: inherit; font-size: 14px; color: var(--texto);
+  transition: border-color .15s, box-shadow .15s;
+}
+textarea.controle { resize: vertical; }
+.controle::placeholder { color: var(--texto-desabilitado); }
+.controle:hover:not(:disabled) { border-color: var(--fundo-tint-forte); }
+.controle:focus { outline: none; border-color: var(--marca-verde); box-shadow: var(--sombra-afundado-p), 0 0 0 3px var(--marca-verde-claro); }
+.controle:disabled { color: var(--texto-desabilitado); box-shadow: none; background: var(--fundo-tint); }
+.comErro, .comErro:hover { border-color: var(--perigo); }
+.dica { font-size: 12px; color: var(--texto-secundario); }
+.erro { font-size: 12px; color: var(--perigo); }

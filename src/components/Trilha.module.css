@@ -1,0 +1,10 @@
+.trilha { position: sticky; top: 96px; padding: 20px; border-radius: var(--raio-xg); background: var(--fundo); box-shadow: var(--sombra-relevo-g); }
+.trilha h2 { font-size: 16px; margin-bottom: 18px; }
+.progresso { display: flex; justify-content: space-between; font-size: 13px; color: var(--texto-secundario); margin-bottom: 8px; }
+.progresso strong { color: var(--marca-verde); font-weight: 500; }
+.lista { list-style: none; padding: 0; margin: 20px 0 0; display: flex; flex-direction: column; gap: 8px; }
+.item { display: flex; align-items: center; gap: 12px; padding: 10px; border-radius: var(--raio-g); color: var(--texto-secundario); text-decoration: none; font-size: 14px; }
+.item:hover { background: var(--fundo-tint); color: var(--texto); }
+.ativo, .ativo:hover { background: var(--fundo); color: var(--marca-verde); font-weight: 500; box-shadow: var(--sombra-relevo); }
+.numero { flex: none; width: 24px; height: 24px; display: grid; place-items: center; border-radius: 50%; font-size: 11px; background: var(--fundo); box-shadow: var(--sombra-relevo-p); }
+.feita { flex: none; width: 24px; height: 24px; display: grid; place-items: center; border-radius: 50%; background: var(--marca-verde); color: #fff; }

@@ -1,0 +1,18 @@
+.pagina { min-height: 100vh; display: grid; grid-template-columns: 1fr 460px; gap: 96px; align-items: center; max-width: 1200px; margin: 0 auto; padding: 48px 24px; }
+.apresentacao h1 { margin: 20px 0 16px; font-size: 40px; }
+.apresentacao > p { max-width: 520px; color: var(--texto-secundario); font-size: 17px; }
+.perfis { list-style: none; padding: 0; margin: 24px 0 0; display: flex; flex-direction: column; gap: 14px; }
+.perfis li { display: flex; align-items: center; gap: 12px; }
+.perfis div { display: flex; flex-direction: column; }
+.perfis strong { font-weight: 500; font-size: 15px; }
+.perfis small { font-size: 12px; color: var(--texto-secundario); }
+.cartao { display: flex; flex-direction: column; gap: 18px; padding: 44px 48px; border-radius: var(--raio-xg); background: var(--fundo); box-shadow: var(--sombra-relevo-g); }
+.cartao h2 { font-size: 30px; }
+.dica { margin-top: -6px; color: var(--texto-secundario); font-size: 14px; }
+.esqueci { font-size: 13px; color: var(--texto-secundario); }
+@media (max-width: 960px) {
+  .pagina { grid-template-columns: 1fr; gap: 24px; padding: 24px 16px; }
+  .apresentacao h1 { font-size: 28px; margin: 16px 0 8px; }
+  .perfis { display: none; }
+  .cartao { padding: 28px 22px; }
+}

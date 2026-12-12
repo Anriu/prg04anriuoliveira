@@ -1,0 +1,5 @@
+.cabecalho { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; margin-bottom: 24px; flex-wrap: wrap; }
+.cabecalho h1 { font-size: 24px; }
+.cabecalho p { margin-top: 4px; color: var(--texto-secundario); font-size: 14px; }
+.acoes { display: flex; gap: 10px; flex-wrap: wrap; }
+@media (max-width: 900px) { .cabecalho h1 { font-size: 20px; } }

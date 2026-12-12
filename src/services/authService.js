@@ -1,61 +1,36 @@
 /**
- * Serviço de autenticação (implementação mock, sem back-end).
- *
- * `autenticar` mantém a assinatura assíncrona de uma chamada HTTP real e simula
- * sua latência. Ao integrar com a API, basta trocar a implementação interna:
- * os consumidores já tratam a Promise e os erros.
- *
- * A sessão é persistida no sessionStorage: sobrevive ao recarregamento da página
- * e é descartada ao fechar a aba.
+ * Login real na API: POST /auth/login devolve o token JWT; depois
+ * GET /minhaconta/conta traz o nome da pessoa ligada ao usuário.
  */
-import { CREDENCIAL_DEMO } from '../data/usuarios';
-
-const CHAVE_SESSAO = 'portalFilarmonica:sessao';
-const LATENCIA_SIMULADA_MS = 600;
-
-const esperar = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+import { api } from './api';
+import { salvarSessao, apagarSessao } from './sessao';
 
 /**
- * @param {{ email: string, senha: string }} credenciais
- * @returns {Promise<{ nome: string, email: string }>} usuário autenticado
- * @throws {Error} quando e-mail ou senha não conferem
+ * @param {{ login: string, senha: string }} credenciais
+ * @returns {Promise<object>} a sessão (token, perfil, nome, login...).
  */
-export async function autenticar({ email, senha }) {
-  await esperar(LATENCIA_SIMULADA_MS);
-
-  const emailNormalizado = email.trim().toLowerCase();
-  const credencialConfere =
-    emailNormalizado === CREDENCIAL_DEMO.email && senha === CREDENCIAL_DEMO.senha;
-
-  if (!credencialConfere) {
-    throw new Error('E-mail ou senha incorretos.');
-  }
-
-  return { nome: CREDENCIAL_DEMO.nome, email: emailNormalizado };
-}
-
-// Acesso ao storage protegido: navegadores com storage bloqueado lançam exceção.
-export function lerSessao() {
+export async function entrar({ login, senha }) {
+  const token = await api.post('/auth/login', { login: login.trim(), senha }, { publico: true });
+  salvarSessao(token);
   try {
-    const bruto = sessionStorage.getItem(CHAVE_SESSAO);
-    return bruto ? JSON.parse(bruto) : null;
-  } catch {
-    return null;
+    const conta = await api.get('/minhaconta/conta');
+    const sessao = { ...token, login: conta.login, nome: conta.pessoa?.nome || 'Administração' };
+    salvarSessao(sessao);
+    return sessao;
+  } catch (erro) {
+    apagarSessao();
+    throw erro;
   }
 }
 
-export function salvarSessao(usuario) {
-  try {
-    sessionStorage.setItem(CHAVE_SESSAO, JSON.stringify(usuario));
-  } catch {
-    // Sem storage disponível a sessão segue válida apenas em memória.
-  }
+/** Troca a senha e guarda o token novo (os antigos deixam de valer). */
+export async function trocarSenha(sessaoAtual, senhaAtual, novaSenha) {
+  const token = await api.put('/minhaconta/senha', { senhaAtual, novaSenha });
+  const sessao = { ...sessaoAtual, ...token };
+  salvarSessao(sessao);
+  return sessao;
 }
 
-export function encerrarSessao() {
-  try {
-    sessionStorage.removeItem(CHAVE_SESSAO);
-  } catch {
-    // Storage indisponível: não há sessão persistida a remover.
-  }
+export function sair() {
+  apagarSessao();
 }

@@ -1,120 +1,58 @@
-# Portal da Filarmônica
+# Filarmônica 25 de Fevereiro: front-end
 
-Portal da Filarmônica é um sistema desenvolvido para auxiliar na gestão completa de bandas filarmônicas, centralizando informações sobre alunos, músicos, monitores, instrumentos, fardamentos, repertório, apresentações e demais recursos da instituição. Além das funcionalidades administrativas, o sistema busca preservar a memória e a trajetória da filarmônica, permitindo o registro de seu histórico, apresentações realizadas, repertórios executados e outros acontecimentos relevantes ao longo de sua existência.
+Site público e área de cada perfil do sistema de gestão da Filarmônica 25 de Fevereiro (São Gabriel, BA).
+Feito em React e ligado à API [prg03gestaodefilarmonicas](https://github.com/Anriu/prg03gestaodefilarmonicas) (Spring Boot).
 
-> Projeto individual da disciplina **PRG04 — Programação Web** (IFBA).
-> Versão 2.0: aplicação em **React**.
+No ar: https://portal-da-filarmonica.vercel.app/
 
-## 📖 Sobre o Projeto
+## O que tem
 
-Historicamente, bandas filarmônicas e instituições musicais lidam com desafios na organização de seus dados, recorrendo frequentemente a papéis, livros de tombo físicos ou planilhas descentralizadas para controlar seu patrimônio (instrumentos e fardamentos), acervo de partituras e escalas de músicos.
+- **Site público:** o que é uma filarmônica, a escola de música e a Rede MGA.
+- **Teoria musical:** trilha de lições aberta a todos. Os exercícios valem nota para quem entra com a conta de aluno.
+- **Login real** com o token JWT da API. Cada perfil (Admin, Maestro, Monitor, Músico e Aluno) tem o seu menu.
+- **Minha conta:** dados do usuário e troca de senha.
+- Telas 403 e 404, layout para computador (menu lateral) e celular (abas embaixo).
 
-O **Portal da Filarmônica** surge para resolver esse problema, oferecendo uma solução web unificada que simplifica as tarefas administrativas e operacionais. A plataforma moderniza a gestão da banda, evitando perdas de informações e permitindo que a liderança, maestros e diretoria foquem no que mais importa: o desenvolvimento musical e artístico.
+O visual segue o protótipo em Soft UI feito no Figma (paleta F25).
 
-## 🎯 Objetivo
+## Tecnologias
 
-Fornecer uma ferramenta centralizada, segura e intuitiva para o gerenciamento de todos os recursos (humanos e materiais) de uma banda filarmônica. Além de otimizar a rotina de processos — como empréstimos de instrumentos e organização de ensaios —, o sistema visa funcionar como um **repositório digital e cultural**, documentando e preservando a história, o legado e a memória da instituição ao longo do tempo.
+React 18, Vite 6, React Router 6, CSS Modules e PropTypes. Não usa biblioteca de componentes: os componentes do UI Kit ficam em `src/components/ui`.
 
-## 🧩 Módulos do Sistema
-
-- Gestão de alunos
-- Gestão de monitores
-- Gestão de instrumentos
-- Gestão de materiais
-- Gestão de repertório
-- Gestão de apresentações
-- Histórico da banda
-
-## ✨ Funcionalidades
-
-| Rota | Página | O que faz |
-|------|--------|-----------|
-| `/` | Início | Apresentação do projeto, cards dos módulos, botão de Login |
-| `/atividade-3` | Atividade 3 | Lista de instrumentos e imagem dinâmica (`<picture>`) |
-| `/paleta-de-cores` | Paleta de Cores | Cor principal, justificativa e tipo de paleta |
-| `/sandbox` | SandBox | Áudio do dobrado e vídeo responsivo |
-| `/login` | Login | Formulário com validação (HTML5 + JavaScript) e autenticação fictícia |
-| `/admin` | Painel | Tabela de usuários com busca, cadastro, edição e exclusão (exige login) |
-| qualquer outra | 404 | Página não encontrada |
-
-**Acesso de demonstração** (autenticação fictícia, sem back-end):
-
-- E-mail: `admin@filarmonica.com`
-- Senha: `filarmonica123`
-
-## 🛠️ Tecnologias Utilizadas
-
-- HTML5 semântico e CSS3 (variáveis, Flexbox, Media Queries Mobile First, CSS Modules)
-- JavaScript (ES6+: módulos, destructuring, arrow functions, async/await)
-- [React 18](https://react.dev/) — componentes funcionais, props, PropTypes, `useState`
-- [React Router DOM 6](https://reactrouter.com/) — navegação entre páginas
-- [Bootstrap 5](https://getbootstrap.com/) — instalado via NPM (grid, tipografia, navbar, cards, formulários, tabelas, badges)
-- [Vite](https://vite.dev/) — servidor de desenvolvimento e build de produção
-
-## 🚀 Como executar
-
-Pré-requisito: [Node.js](https://nodejs.org/) 18 ou superior (o NPM já vem junto).
+## Como rodar
 
 ```bash
-npm install      # instala as dependências (cria node_modules/)
-npm start        # servidor de desenvolvimento em http://localhost:3000
-npm run build    # gera a versão de produção na pasta dist/
-npm run preview  # serve a pasta dist/ localmente para conferir o build
+npm install
+cp .env.example .env.local   # ajuste VITE_API_URL se precisar
+npm run dev                  # http://localhost:3000
 ```
 
-## 🌐 Deploy
+Sem `VITE_API_URL`, o front chama a API em `http://localhost:8080`.
 
-O projeto já está preparado para hospedagem gratuita de SPA (as rotas do React Router funcionam ao recarregar a página):
+## Variável de ambiente
 
-- **Vercel** (recomendada): importe o repositório do GitHub em vercel.com → framework *Vite* é detectado automaticamente. O arquivo `vercel.json` redireciona todas as rotas para o `index.html`.
-- **Netlify**: rode `npm run build` e arraste a pasta `dist/` para app.netlify.com/drop. O arquivo `public/_redirects` cuida das rotas.
+| Variável | Para quê |
+|---|---|
+| `VITE_API_URL` | Endereço da API. Na Vercel, cadastre em Settings > Environment Variables e faça um novo deploy. |
 
-Link público: _adicione aqui após o deploy_.
+O servidor gratuito do Render dorme depois de 15 minutos sem uso. A primeira chamada pode levar até 1 minuto.
 
-## 📁 Estrutura do Projeto
+## Estrutura
 
 ```
-.
-├── index.html               # único HTML da SPA: título, favicon, fonte e <div id="root">
-├── package.json             # dependências e scripts (npm start / build)
-├── vite.config.js           # configuração do Vite
-├── vercel.json              # reescrita de rotas para o deploy na Vercel
-├── public/                  # arquivos servidos sem processamento
-│   ├── favicon.ico
-│   ├── _redirects           # reescrita de rotas para o deploy na Netlify
-│   └── audio/               # áudio da página SandBox
-└── src/                     # código da aplicação
-    ├── main.jsx             # ponto de entrada: Bootstrap + CSS global + BrowserRouter
-    ├── App.jsx              # estado de autenticação e definição das rotas
-    ├── assets/images/       # imagens importadas pelos componentes
-    ├── components/          # componentes reutilizáveis (+ seus .module.css)
-    │   ├── Layout.jsx       # header + main (<Outlet />) + footer
-    │   ├── Header.jsx       # logotipo e título
-    │   ├── Navbar.jsx       # <nav id="menu"> com links e botão Login/Sair
-    │   ├── Footer.jsx       # autoria e links
-    │   ├── LoginForm.jsx    # formulário de autenticação validado
-    │   ├── UserTable.jsx    # tabela de usuários do painel
-    │   ├── UserForm.jsx     # cadastro/edição de usuário
-    │   ├── BuscaUsuarios.jsx, StatusBadge.jsx, ModuloCard.jsx,
-    │   ├── AmostraCor.jsx, ImagemInstrumento.jsx, VideoResponsivo.jsx
-    │   └── RotaProtegida.jsx  # bloqueia /admin sem login
-    ├── pages/               # uma página por rota (+ seus .module.css)
-    ├── data/                # dados fixos: usuários, instrumentos, módulos, paleta
-    ├── services/            # authService.js — autenticação fictícia (async)
-    ├── hooks/               # useTituloPagina.js — título da aba por página
-    ├── utils/               # validacoes.js — regras de validação reutilizadas
-    └── styles/index.css     # CSS global: tokens da paleta + media queries
+src/
+  components/ui/   UI Kit (Botão, Campo, Badge, Card, Ícone...)
+  components/      peças maiores (Trilha, Exercício, Pauta, RotaProtegida)
+  config/menus.js  menu de cada perfil
+  context/         sessão do usuário (AuthContext)
+  hooks/           useDados, useTrilha, useTituloPagina
+  layouts/         SiteLayout (público) e AppLayout (área logada)
+  pages/publico/   Início, Teoria, Lição, Login, 403/404
+  pages/app/       Painel, Minha conta e telas de cada perfil
+  services/        chamadas à API
+  styles/          tokens de cor, sombra e fonte
 ```
 
-### Organização do CSS
+## Autor
 
-- `src/styles/index.css` define os **tokens** da paleta (`--cor-primaria`, `--cor-secundaria`...) e personaliza o Bootstrap com eles.
-- Cada componente/página tem seu `*.module.css` (classes em camelCase, escopo isolado).
-- Todos os arquivos seguem **Mobile First**: estilos base para smartphones e `@media (min-width: 601px)` (tablet) e `@media (min-width: 1025px)` (desktop).
-
-## 📝 Convenção de commits
-
-Mensagens no padrão *Conventional Commits*: `tipo: descrição no imperativo`.
-Tipos usados: `feat` (nova funcionalidade), `fix` (correção), `refactor` (mudança de código sem alterar comportamento), `style` (CSS/formatação), `docs` (documentação), `chore` (configuração/dependências).
-
-Exemplo: `refactor: migra o projeto para React com React Router e Bootstrap`
+Anriu Oliveira, IFBA Campus Irecê.

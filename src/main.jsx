@@ -1,23 +1,19 @@
-/**
- * Ponto de entrada da aplicação.
- *
- * A ordem dos imports de CSS é intencional: o Bootstrap é carregado primeiro para
- * que o CSS global do projeto possa sobrescrever suas variáveis com a paleta da marca.
- */
-import React from 'react';
-import ReactDOM from 'react-dom/client';
+import { StrictMode } from 'react';
+import { createRoot } from 'react-dom/client';
 import { BrowserRouter } from 'react-router-dom';
-
-import 'bootstrap/dist/css/bootstrap.min.css';
-import './styles/index.css';
-
+import { AuthProvider } from './context/AuthContext';
+import { ToastProvider } from './components/ui';
 import App from './App';
+import './styles/global.css';
 
-ReactDOM.createRoot(document.getElementById('root')).render(
-  <React.StrictMode>
-    {/* Flags "future" antecipam o comportamento do React Router v7 e facilitam a migração. */}
-    <BrowserRouter future={{ v7_startTransition: true, v7_relativeSplatPath: true }}>
-      <App />
+createRoot(document.getElementById('root')).render(
+  <StrictMode>
+    <BrowserRouter>
+      <AuthProvider>
+        <ToastProvider>
+          <App />
+        </ToastProvider>
+      </AuthProvider>
     </BrowserRouter>
-  </React.StrictMode>,
+  </StrictMode>,
 );

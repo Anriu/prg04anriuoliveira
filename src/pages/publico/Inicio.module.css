@@ -1,0 +1,49 @@
+.hero { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center; padding-block: 48px 96px; }
+.hero h1 { margin: 16px 0; font-size: 40px; line-height: 1.2; }
+.hero p { max-width: 520px; color: var(--texto-secundario); font-size: 16px; }
+.botoes { display: flex; gap: 16px; margin-top: 28px; flex-wrap: wrap; }
+.cartaoPauta { padding: 24px; border-radius: var(--raio-xg); background: var(--fundo); box-shadow: var(--sombra-relevo-g); }
+.rodapePauta { display: flex; align-items: center; gap: 12px; margin-top: 20px; }
+.rodapePauta div { flex: 1; display: flex; flex-direction: column; }
+.rodapePauta small { font-size: 12px; color: var(--texto-secundario); }
+.rodapePauta strong { font-weight: 500; font-size: 16px; }
+
+.secao { padding-block: 48px; }
+.secao h2 { font-size: 28px; }
+.centro { max-width: 720px; margin: 0 auto 40px; text-align: center; }
+.centro p { margin-top: 16px; color: var(--texto-secundario); }
+.grade3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; }
+.cartao { padding: 28px; border-radius: var(--raio-xg); background: var(--fundo); box-shadow: var(--sombra-relevo-g); }
+.cartao h3 { margin: 20px 0 10px; font-size: 18px; }
+.cartao p { color: var(--texto-secundario); font-size: 14px; }
+
+.passos { list-style: none; padding: 0; margin: 32px 0 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; }
+.passos li { display: flex; gap: 16px; }
+.passos h3 { font-size: 16px; margin-bottom: 6px; }
+.passos p { font-size: 14px; color: var(--texto-secundario); }
+.numero { flex: none; width: 40px; height: 40px; display: grid; place-items: center; border-radius: 50%; background: var(--marca-verde); color: #fff; font-family: var(--fonte-titulo); font-weight: 600; box-shadow: var(--sombra-colorida); }
+
+.faixa { margin-block: 48px; padding-block: 64px; background: var(--fundo-tint); }
+.teoria { display: grid; grid-template-columns: 5fr 7fr; gap: 56px; align-items: center; }
+.teoria h2 { margin: 16px 0; font-size: 28px; }
+.teoria p { margin-bottom: 24px; color: var(--texto-secundario); font-size: 14px; }
+.grade2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.licao { display: flex; flex-direction: column; gap: 10px; padding: 20px; border-radius: var(--raio-xg); background: var(--fundo); box-shadow: var(--sombra-relevo-g); color: var(--texto); text-decoration: none; transition: transform .15s; }
+.licao:hover { transform: translateY(-2px); }
+.licaoTopo { display: flex; justify-content: space-between; align-items: center; }
+.licao strong { font-family: var(--fonte-titulo); font-weight: 600; font-size: 16px; }
+.licao small { display: flex; align-items: center; gap: 6px; color: var(--texto-secundario); }
+
+.rede { display: flex; align-items: center; gap: 24px; padding: 32px 40px; border-radius: var(--raio-xg); background: var(--fundo); box-shadow: var(--sombra-relevo-g); }
+.rede div { flex: 1; }
+.rede h3 { font-size: 18px; margin-bottom: 8px; }
+.rede p { color: var(--texto-secundario); font-size: 14px; }
+
+@media (max-width: 960px) {
+  .hero, .teoria { grid-template-columns: 1fr; gap: 32px; }
+  .hero { padding-block: 24px 48px; }
+  .hero h1 { font-size: 30px; }
+  .grade3, .passos { grid-template-columns: 1fr; gap: 20px; }
+  .rede { flex-direction: column; align-items: flex-start; padding: 24px; }
+}
+@media (max-width: 560px) { .grade2 { grid-template-columns: 1fr; } .botoes > * { flex: 1; } }
