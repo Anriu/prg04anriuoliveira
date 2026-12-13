@@ -43,9 +43,9 @@ export const MENUS = {
   ],
   MUSICO: [
     { rota: '/app', rotulo: 'Início', curto: 'Início', icone: 'home' },
-    { rota: '/app/partes', rotulo: 'Minhas partes', curto: 'Partes', icone: 'file' },
+    { rota: '/app/partes', rotulo: 'Minhas partituras', curto: 'Partituras', icone: 'file' },
     { rota: '/app/agenda', rotulo: 'Agenda', curto: 'Agenda', icone: 'calendar' },
-    { rota: '/app/entregas', rotulo: 'Minhas entregas', curto: 'Entregas', icone: 'package' },
+    { rota: '/app/entregas', rotulo: 'Meu material', curto: 'Material', icone: 'package' },
     conta,
   ],
   ALUNO: [
