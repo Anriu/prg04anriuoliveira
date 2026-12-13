@@ -22,7 +22,7 @@ function FormPessoa({ pessoa, pessoas, instrumentos, aoFechar, aoSalvar }) {
     nome: paraTexto(pessoa.nome),
     cpf: paraTexto(pessoa.cpf),
     dataNascimento: paraTexto(pessoa.dataNascimento),
-    matricula: paraTexto(pessoa.matricula),
+    anoEntrada: paraTexto(pessoa.anoEntrada ?? (pessoa.id ? '' : new Date().getFullYear())),
     instrumentoId: paraTexto(pessoa.instrumento?.id),
     monitorId: paraTexto(pessoa.monitor?.id),
     naipe: paraTexto(pessoa.naipe),
@@ -45,6 +45,8 @@ function FormPessoa({ pessoa, pessoas, instrumentos, aoFechar, aoSalvar }) {
     e.preventDefault();
     const novos = {};
     if (!form.nome.trim()) novos.nome = 'Informe o nome.';
+    const ano = Number(form.anoEntrada);
+    if (nova && form.anoEntrada && (!Number.isInteger(ano) || ano < 1900 || ano > new Date().getFullYear())) novos.anoEntrada = `Ano entre 1900 e ${new Date().getFullYear()}.`;
     if (form.cpf && !/^\d{3}\.?\d{3}\.?\d{3}-?\d{2}$/.test(form.cpf.trim())) novos.cpf = 'CPF com 11 dígitos (com ou sem pontos).';
     setErros(novos);
     setErroGeral('');
@@ -55,7 +57,7 @@ function FormPessoa({ pessoa, pessoas, instrumentos, aoFechar, aoSalvar }) {
       nome: form.nome.trim(),
       cpf: form.cpf.trim() || null,
       dataNascimento: form.dataNascimento.trim() || null,
-      matricula: form.matricula.trim() || null,
+      anoEntrada: form.anoEntrada ? Number(form.anoEntrada) : null,
       instrumentoId: paraId(form.instrumentoId),
       monitorId: temMonitor ? paraId(form.monitorId) : null,
       naipe: temNaipe ? form.naipe || null : null,
@@ -92,7 +94,11 @@ function FormPessoa({ pessoa, pessoas, instrumentos, aoFechar, aoSalvar }) {
           <Campo rotulo="Nascimento (opcional)" name="dataNascimento" value={form.dataNascimento} onChange={mudar} placeholder="dd/mm/aaaa" />
         </div>
         <div className={estilos.grade2}>
-          <Campo rotulo="Matrícula" name="matricula" value={form.matricula} onChange={mudar} />
+          {nova ? (
+            <Campo rotulo="Ano de entrada na banda" name="anoEntrada" value={form.anoEntrada} onChange={mudar} erro={erros.anoEntrada} inputMode="numeric" dica="A matrícula é gerada a partir deste ano." />
+          ) : (
+            <Campo rotulo="Matrícula" name="matricula" value={pessoa.matricula ?? ''} disabled readOnly dica={pessoa.anoEntrada ? `Entrou na banda em ${pessoa.anoEntrada}.` : undefined} />
+          )}
           <Campo
             rotulo="Instrumento"
             name="instrumentoId"
