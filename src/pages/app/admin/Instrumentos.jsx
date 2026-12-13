@@ -8,18 +8,22 @@ import { instrumentosApi } from '../../../services/crud';
 const TIPOS = ['Madeira', 'Metal', 'Percussão'];
 const sopro = (f) => f.tipo === 'Madeira' || f.tipo === 'Metal';
 
+/** Estados de conservação aceitos na tela (a API guarda como texto). */
+const ESTADOS = ['Novo', 'Funcionando', 'Precisa de revisão', 'Em manutenção', 'Quebrado'];
+
 export const CAMPOS_INSTRUMENTO = [
   { nome: 'tipo', rotulo: 'Tipo', tipo: 'select', obrigatorio: true, meia: true, opcoes: TIPOS.map((t) => ({ valor: t, rotulo: t })), bloqueadoNaEdicao: true, dica: 'Não muda depois do cadastro.' },
   { nome: 'nome', rotulo: 'Nome', tipo: 'texto', obrigatorio: true, meia: true, sugestoes: ['Flauta', 'Clarinete', 'Saxofone alto', 'Saxofone tenor', 'Trompete', 'Trombone', 'Bombardino', 'Tuba', 'Trompa', 'Caixa', 'Bumbo', 'Pratos'] },
   { nome: 'marca', rotulo: 'Marca', tipo: 'texto', meia: true },
   { nome: 'modelo', rotulo: 'Modelo', tipo: 'texto', meia: true },
   { nome: 'numSerie', rotulo: 'Número de série', tipo: 'texto', meia: true },
-  { nome: 'estadoConservacao', rotulo: 'Estado de conservação', tipo: 'texto', meia: true, sugestoes: ['Novo', 'Funcionando', 'Precisa de revisão', 'Em manutenção'] },
+  { nome: 'estadoConservacao', rotulo: 'Estado de conservação', tipo: 'select', meia: true, opcoes: ESTADOS.map((e) => ({ valor: e, rotulo: e })) },
   { nome: 'tonalidade', rotulo: 'Tonalidade', tipo: 'select', meia: true, mostrar: sopro, opcoes: [
-      { valor: 'DO', rotulo: 'Dó' },
-      { valor: 'SI_BEMOL', rotulo: 'Si bemol' },
-      { valor: 'MI_BEMOL', rotulo: 'Mi bemol' },
-      { valor: 'FA', rotulo: 'Fá' },
+      // A API lê e devolve a tonalidade pelo nome legível ("Si Bemol"), não pela constante do enum.
+      { valor: 'Dó', rotulo: 'Dó' },
+      { valor: 'Si Bemol', rotulo: 'Si bemol' },
+      { valor: 'Mi Bemol', rotulo: 'Mi bemol' },
+      { valor: 'Fá', rotulo: 'Fá' },
     ] },
   { nome: 'tipoPalheta', rotulo: 'Tipo de palheta', tipo: 'texto', meia: true, mostrar: (f) => f.tipo === 'Madeira' },
   { nome: 'qtdPistoes', rotulo: 'Quantidade de pistões', tipo: 'numero', meia: true, min: 0, mostrar: (f) => f.tipo === 'Metal' },

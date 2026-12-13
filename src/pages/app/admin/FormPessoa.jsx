@@ -1,7 +1,8 @@
 /**
  * Formulário de pessoa. Os campos mudam com o tipo, seguindo a herança da API:
  * Aluno (matrícula, instrumento, monitor) > Músico (+ naipe) > Monitor (+ bolsa); Maestro (+ contrato, salário).
- * O tipo não muda depois de salvo, porque cada tipo fica numa tabela própria.
+ * O tipo pode ser trocado na edição (aluno vira músico, músico vira monitor). A API mantém
+ * o mesmo cadastro e ajusta o perfil do login, que passa a valer no próximo acesso.
  */
 import { useState } from 'react';
 import PropTypes from 'prop-types';
@@ -37,6 +38,7 @@ function FormPessoa({ pessoa, pessoas, instrumentos, aoFechar, aoSalvar }) {
   const { tipo } = form;
   const temMonitor = tipo === 'Aluno' || tipo === 'Musico';
   const temNaipe = tipo === 'Musico' || tipo === 'Monitor';
+  const trocouTipo = !nova && tipo !== pessoa.tipo;
   const monitores = pessoas.filter((p) => p.tipo === 'Monitor' && p.id !== pessoa.id);
 
   const salvar = async (e) => {
@@ -82,7 +84,7 @@ function FormPessoa({ pessoa, pessoas, instrumentos, aoFechar, aoSalvar }) {
       <form id="form-pessoa" className={estilos.formulario} onSubmit={salvar} noValidate>
         {erroGeral && <Aviso tipo="erro">{erroGeral}</Aviso>}
         <div className={estilos.grade2}>
-          <Campo rotulo="Tipo" name="tipo" value={tipo} onChange={mudar} disabled={!nova} opcoes={TIPOS_PESSOA.map((t) => ({ valor: t.valor, rotulo: t.rotulo }))} dica={nova ? undefined : 'O tipo não muda depois do cadastro.'} />
+          <Campo rotulo="Tipo" name="tipo" value={tipo} onChange={mudar} opcoes={TIPOS_PESSOA.map((t) => ({ valor: t.valor, rotulo: t.rotulo }))} dica={trocouTipo ? 'Se a pessoa tiver login, o acesso muda e ela precisa entrar de novo.' : undefined} />
           <Campo rotulo="Nome completo" name="nome" value={form.nome} onChange={mudar} erro={erros.nome} autoFocus />
         </div>
         <div className={estilos.grade2}>
