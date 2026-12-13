@@ -22,7 +22,7 @@ function AppLayout() {
   return (
     <div className={estilos.app}>
       <aside className={estilos.lateral}>
-        <Logo para="/app" />
+        <Logo />
         <p className={estilos.titulo}>MENU</p>
         <nav aria-label="Menu da área" className={estilos.menu}>
           {menu.map((item) => (
