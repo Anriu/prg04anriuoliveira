@@ -18,7 +18,7 @@ const NAIPES = [
 
 const PASSOS = [
   { titulo: 'Escola de música', texto: 'Aulas de teoria e de instrumento com os monitores de cada naipe.' },
-  { titulo: 'Ensaios', texto: 'Os alunos entram nos ensaios quando o maestro libera as primeiras partes.' },
+  { titulo: 'Ensaios', texto: 'Os alunos entram nos ensaios quando o maestro libera as primeiras partituras.' },
   { titulo: 'Apresentações', texto: 'Músicos e alunos tocam juntos nas festas e eventos da cidade.' },
 ];
 

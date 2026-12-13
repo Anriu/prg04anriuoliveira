@@ -36,7 +36,7 @@ export const MENUS = {
     { rota: '/app', rotulo: 'Painel', curto: 'Painel', icone: 'home' },
     { rota: '/app/turma', rotulo: 'Minha turma', curto: 'Turma', icone: 'users' },
     { rota: '/app/aulas', rotulo: 'Aulas', curto: 'Aulas', icone: 'clipboard' },
-    { rota: '/app/partes', rotulo: 'Partes do naipe', curto: 'Partes', icone: 'file' },
+    { rota: '/app/partes', rotulo: 'Partituras do naipe', curto: 'Partituras', icone: 'file' },
     { rota: '/app/entregas', rotulo: 'Entregas de material', curto: 'Entregas', icone: 'package' },
     { rota: '/app/opinioes', rotulo: 'Opiniões do naipe', curto: 'Opiniões', icone: 'message' },
     conta,

@@ -8,10 +8,10 @@ import estilos from './Login.module.css';
 
 const PERFIS = [
   { icone: 'shield', titulo: 'Administração', texto: 'Usuários, cadastros e estoque' },
-  { icone: 'music', titulo: 'Maestro', texto: 'Repertório, partes e apresentações' },
+  { icone: 'music', titulo: 'Maestro', texto: 'Repertório, partituras e apresentações' },
   { icone: 'clipboard', titulo: 'Monitores', texto: 'Aulas, chamada e entregas do naipe' },
-  { icone: 'users', titulo: 'Músicos', texto: 'Suas partes e a agenda' },
-  { icone: 'graduation', titulo: 'Alunos', texto: 'Partes liberadas, teoria e opiniões' },
+  { icone: 'users', titulo: 'Músicos', texto: 'Suas partituras e a agenda' },
+  { icone: 'graduation', titulo: 'Alunos', texto: 'Partituras liberadas, teoria e opiniões' },
 ];
 
 function Login() {
