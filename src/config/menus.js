@@ -51,7 +51,7 @@ export const MENUS = {
   ALUNO: [
     { rota: '/app', rotulo: 'Início', curto: 'Início', icone: 'home' },
     { rota: '/app/licoes', rotulo: 'Lições', curto: 'Lições', icone: 'book' },
-    { rota: '/app/partes', rotulo: 'Partes liberadas', curto: 'Partes', icone: 'file' },
+    { rota: '/app/partes', rotulo: 'Partituras liberadas', curto: 'Partituras', icone: 'file' },
     { rota: '/app/opiniao', rotulo: 'Enviar opinião', curto: 'Opinião', icone: 'message' },
     conta,
   ],
