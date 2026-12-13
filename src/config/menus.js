@@ -20,7 +20,10 @@ export const MENUS = {
     { rota: '/app/instrumentos', rotulo: 'Instrumentos', curto: 'Instr.', icone: 'music' },
     { rota: '/app/materiais', rotulo: 'Materiais', curto: 'Materiais', icone: 'package' },
     { rota: '/app/fardamento', rotulo: 'Fardamento', curto: 'Farda', icone: 'shirt' },
+    { rota: '/app/repertorio', rotulo: 'Repertório', curto: 'Repert.', icone: 'file' },
+    { rota: '/app/apresentacoes', rotulo: 'Apresentações', curto: 'Agenda', icone: 'calendar' },
     { rota: '/app/escola', rotulo: 'Escola', curto: 'Escola', icone: 'graduation' },
+    { rota: '/app/opinioes', rotulo: 'Opiniões dos alunos', curto: 'Opiniões', icone: 'message' },
     conta,
   ],
   MAESTRO: [

@@ -1,0 +1,13 @@
+.pagina { display: flex; flex-direction: column; gap: 24px; max-width: 760px; }
+.destaque { display: flex; flex-direction: column; gap: 10px; align-items: flex-start; padding: 24px; border-radius: var(--raio-xg); background: var(--marca-verde); color: #fff; box-shadow: var(--sombra-colorida); }
+.destaque small { font-size: 12px; letter-spacing: .06em; opacity: .9; }
+.destaque h2 { font-size: 22px; color: #fff; }
+.destaque p { display: flex; align-items: center; gap: 8px; font-size: 15px; }
+.objetivo { opacity: .9; }
+.progresso { display: flex; flex-direction: column; gap: 8px; margin-bottom: 16px; font-size: 14px; color: var(--texto-secundario); }
+.atalhos { display: flex; flex-direction: column; gap: 14px; }
+.atalho { display: flex; align-items: center; gap: 14px; padding: 16px; border-radius: var(--raio-xg); background: var(--fundo); box-shadow: var(--sombra-relevo); color: var(--texto); text-decoration: none; }
+.atalho div { flex: 1; display: flex; flex-direction: column; }
+.atalho strong { font-weight: 500; }
+.atalho small { font-size: 13px; color: var(--texto-secundario); }
+.atalho > svg { color: var(--texto-secundario); }

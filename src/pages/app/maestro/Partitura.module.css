@@ -1,0 +1,10 @@
+.migalhas { margin-bottom: 8px; font-size: 13px; color: var(--texto-secundario); }
+.migalhas a { color: var(--texto-secundario); }
+.migalhas span { color: var(--marca-verde); }
+.grade { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-bottom: 28px; }
+.dados { display: grid; grid-template-columns: auto 1fr; gap: 10px 16px; margin: 0; font-size: 14px; }
+.dados dt { color: var(--texto-secundario); }
+.dados dd { margin: 0; font-weight: 500; }
+.botoes { display: flex; gap: 10px; margin-top: 14px; flex-wrap: wrap; }
+.titulo { font-size: 18px; margin-bottom: 14px; }
+@media (max-width: 900px) { .grade { grid-template-columns: 1fr; } }

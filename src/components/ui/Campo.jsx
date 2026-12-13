@@ -6,7 +6,7 @@ import { useId } from 'react';
 import PropTypes from 'prop-types';
 import estilos from './Campo.module.css';
 
-function Campo({ rotulo, erro, dica, opcoes, multilinha = false, className = '', ...resto }) {
+function Campo({ rotulo, erro, dica, opcoes, sugestoes, multilinha = false, className = '', ...resto }) {
   const id = useId();
   const idAjuda = `${id}-ajuda`;
   const props = {
@@ -30,7 +30,18 @@ function Campo({ rotulo, erro, dica, opcoes, multilinha = false, className = '',
   } else if (multilinha) {
     controle = <textarea rows={4} {...props} />;
   } else {
-    controle = <input {...props} />;
+    controle = (
+      <>
+        <input {...props} list={sugestoes ? `${id}-sugestoes` : undefined} />
+        {sugestoes && (
+          <datalist id={`${id}-sugestoes`}>
+            {sugestoes.map((s) => (
+              <option key={s} value={s} />
+            ))}
+          </datalist>
+        )}
+      </>
+    );
   }
   return (
     <div className={`${estilos.campo} ${className}`}>
@@ -50,6 +61,7 @@ Campo.propTypes = {
   erro: PropTypes.string,
   dica: PropTypes.string,
   multilinha: PropTypes.bool,
+  sugestoes: PropTypes.arrayOf(PropTypes.string),
   className: PropTypes.string,
   opcoes: PropTypes.arrayOf(PropTypes.shape({ valor: PropTypes.oneOfType([PropTypes.string, PropTypes.number]), rotulo: PropTypes.string })),
 };

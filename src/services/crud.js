@@ -20,6 +20,20 @@ export function crud(recurso) {
 export const pessoasApi = crud('pessoas');
 export const usuariosApi = crud('usuarios');
 export const instrumentosApi = crud('instrumentos');
+export const materiaisApi = crud('materiais');
+export const entregasMaterialApi = crud('entregasmaterial');
+export const estantesApi = crud('estantes');
+export const pecasApi = crud('pecasfardamento');
+export const fardasApi = crud('fardas');
+export const entregasFardaApi = crud('entregasfarda');
+export const partiturasApi = crud('partituras');
+export const partesApi = crud('partesinstrumentais');
+export const apresentacoesApi = crud('apresentacoes');
+export const licoesApi = crud('licoes');
+export const questoesApi = crud('questoes');
+export const aulasApi = crud('aulas');
+export const observacoesApi = crud('observacoes');
+export const diagnosticosApi = crud('diagnosticos');
 
 /** Junta a mensagem principal e os erros de validação da API num texto só. */
 export function textoDoErro(erro) {

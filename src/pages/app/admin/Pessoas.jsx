@@ -8,6 +8,9 @@ import { Avatar, Badge, BotaoIcone, Botao, Busca, Carregando, EstadoErro, Estado
 import Cabecalho from '../../../components/Cabecalho';
 import ConfirmarExclusao from '../../../components/ConfirmarExclusao';
 import FormPessoa from './FormPessoa';
+import PedidosCadastro from './PedidosCadastro';
+import { useAuth } from '../../../context/AuthContext';
+import { api } from '../../../services/api';
 import useDados from '../../../hooks/useDados';
 import useListaLocal from '../../../hooks/useListaLocal';
 import { instrumentosApi, pessoasApi, usuariosApi } from '../../../services/crud';
@@ -16,12 +19,23 @@ import estilos from './Lista.module.css';
 
 const FILTROS = [{ valor: 'todos', rotulo: 'Todos' }, ...TIPOS_PESSOA.map((t) => ({ valor: t.valor, rotulo: t.plural }))];
 
+/**
+ * O maestro usa a mesma tela com o nome "Músicos": consulta e edita, mas não cadastra nem exclui
+ * (a API só deixa a administração fazer isso) e aprova os pedidos de acesso.
+ */
 function Pessoas() {
   const avisar = useToast();
   const navegar = useNavigate();
+  const { sessao } = useAuth();
+  const admin = sessao.perfil === 'ADMIN';
   const { dados, carregando, erro, recarregar } = useDados(async () => {
-    const [pessoas, usuarios, instrumentos] = await Promise.all([pessoasApi.listar('nome,asc'), usuariosApi.listar(), instrumentosApi.listar('nome,asc')]);
-    return { pessoas, comLogin: new Set(usuarios.filter((u) => u.pessoa).map((u) => u.pessoa.id)), instrumentos };
+    const [pessoas, usuarios, instrumentos, pedidos] = await Promise.all([
+      pessoasApi.listar('nome,asc'),
+      admin ? usuariosApi.listar() : Promise.resolve([]),
+      instrumentosApi.listar('nome,asc'),
+      admin ? Promise.resolve([]) : api.get('/pedidoscadastro/findall?size=100&sort=criadoEm,asc').then((p) => p.content),
+    ]);
+    return { pessoas: admin ? pessoas : pessoas.filter((p) => p.tipo !== 'Maestro'), usuarios, pedidos, comLogin: new Set(usuarios.filter((u) => u.pessoa).map((u) => u.pessoa.id)), instrumentos };
   });
   const [editando, setEditando] = useState(null);
   const [excluindo, setExcluindo] = useState(null);
@@ -36,7 +50,7 @@ function Pessoas() {
     setEditando(null);
     recarregar();
     avisar(nova ? `${pessoa.nome} cadastrado(a)` : 'Dados atualizados');
-    if (nova) navegar(`/app/usuarios?novo=${pessoa.id}`);
+    if (nova && admin) navegar(`/app/usuarios?novo=${pessoa.id}`);
   };
 
   const colunas = [
@@ -53,15 +67,15 @@ function Pessoas() {
     { titulo: 'Instrumento', render: (p) => p.instrumento?.nome ?? '—' },
     { titulo: 'Naipe', render: (p) => p.naipe || '—' },
     { titulo: 'Matrícula', render: (p) => p.matricula || '—' },
-    { titulo: 'Acesso', render: (p) => (dados.comLogin.has(p.id) ? <Badge tipo="sucesso">Com login</Badge> : <Badge>Sem login</Badge>) },
+    ...(admin ? [{ titulo: 'Acesso', render: (p) => (dados.comLogin.has(p.id) ? <Badge tipo="sucesso">Com login</Badge> : <Badge>Sem login</Badge>) }] : []),
     {
       titulo: 'Ações',
       acoes: true,
       render: (p) => (
         <>
-          {!dados.comLogin.has(p.id) && <BotaoIcone icone="lock" titulo={`Criar login de ${p.nome}`} onClick={() => navegar(`/app/usuarios?novo=${p.id}`)} />}
+          {admin && !dados.comLogin.has(p.id) && <BotaoIcone icone="lock" titulo={`Criar login de ${p.nome}`} onClick={() => navegar(`/app/usuarios?novo=${p.id}`)} />}
           <BotaoIcone icone="edit" titulo={`Editar ${p.nome}`} onClick={() => setEditando(p)} />
-          <BotaoIcone icone="trash" titulo={`Excluir ${p.nome}`} perigo onClick={() => setExcluindo(p)} />
+          {admin && <BotaoIcone icone="trash" titulo={`Excluir ${p.nome}`} perigo onClick={() => setExcluindo(p)} />}
         </>
       ),
     },
@@ -69,13 +83,18 @@ function Pessoas() {
 
   return (
     <>
-      <Cabecalho titulo="Pessoas" subtitulo="Maestro, monitores, músicos e alunos">
+      <Cabecalho titulo={admin ? 'Pessoas' : 'Músicos'} subtitulo={admin ? 'Maestro, monitores, músicos e alunos' : 'Monitores, músicos e alunos da banda'}>
         <Busca valor={lista.busca} aoMudar={lista.setBusca} />
-        <Botao icone="plus" onClick={() => setEditando({})}>
-          Nova pessoa
-        </Botao>
+        {admin && (
+          <Botao icone="plus" onClick={() => setEditando({})}>
+            Nova pessoa
+          </Botao>
+        )}
       </Cabecalho>
-      <Filtros opcoes={FILTROS} valor={lista.filtro} aoMudar={lista.setFiltro} />
+      <Filtros opcoes={admin ? FILTROS : FILTROS.filter((f) => f.valor !== 'Maestro')} valor={lista.filtro} aoMudar={lista.setFiltro} />
+      {dados && !admin && (
+        <PedidosCadastro pedidos={dados.pedidos} pessoas={dados.pessoas} usuarios={[]} instrumentos={dados.instrumentos} podeCadastrarPessoa={false} aoMudar={recarregar} />
+      )}
 
       {carregando && !dados && <Carregando />}
       {erro && <EstadoErro erro={erro} aoTentar={recarregar} />}

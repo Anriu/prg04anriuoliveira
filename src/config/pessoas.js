@@ -10,4 +10,5 @@ export const tipoPessoa = (valor) => TIPOS_PESSOA.find((t) => t.valor === valor)
 
 export const BADGE_PERFIL = { ADMIN: 'perigo', MAESTRO: 'info', MONITOR: 'sucesso', MUSICO: 'neutro', ALUNO: 'aviso' };
 
-export const NAIPES = ['Madeiras', 'Metais', 'Percussão'];
+/** Sugestões de naipe. O campo é livre, mas precisa bater com o naipe das partituras (ex.: "Clarinetes"). */
+export const NAIPES = ['Flautas', 'Clarinetes', 'Saxofones', 'Trompetes', 'Trombones', 'Bombardinos', 'Tubas', 'Trompas', 'Percussão'];

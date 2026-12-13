@@ -1,4 +1,5 @@
 /** Uma lição da trilha: texto, exemplo e exercício, com a trilha ao lado. */
+import PropTypes from 'prop-types';
 import { Link, useParams } from 'react-router-dom';
 import { Badge, Carregando, EstadoErro, Icone } from '../../components/ui';
 import ConteudoLicao from '../../components/ConteudoLicao';
@@ -10,7 +11,7 @@ import useTrilha from '../../hooks/useTrilha';
 import { abrirLicao, NIVEIS } from '../../services/teoriaService';
 import estilos from './Licao.module.css';
 
-function Licao() {
+function Licao({ base = '/teoria/licao', emApp = false }) {
   const { id } = useParams();
   const trilha = useTrilha();
   const { dados: licao, carregando, erro, recarregar } = useDados(() => abrirLicao(id), [id]);
@@ -21,14 +22,14 @@ function Licao() {
   const proxima = posicao >= 0 ? trilha.licoes[posicao + 1] : null;
 
   return (
-    <div className={`container ${estilos.pagina}`}>
+    <div className={emApp ? estilos.pagina : `container ${estilos.pagina}`}>
       <div className={estilos.lateral}>
-        <Trilha licoes={trilha.licoes} feitas={trilha.feitas} />
+        <Trilha licoes={trilha.licoes} feitas={trilha.feitas} base={base} />
       </div>
 
       <article className={estilos.principal}>
         <nav className={estilos.migalhas} aria-label="Você está em">
-          <Link to="/teoria">Teoria musical</Link>
+          <Link to={emApp ? base : '/teoria'}>Teoria musical</Link>
           <Icone nome="chevron" tamanho={14} />
           <span aria-current="page">Lição {licao?.ordem ?? ''}</span>
         </nav>
@@ -51,12 +52,14 @@ function Licao() {
         )}
 
         <div className={estilos.rodape}>
-          {anterior ? <Link to={`/teoria/licao/${anterior.id}`}>← {anterior.titulo}</Link> : <span />}
-          {proxima && <Link to={`/teoria/licao/${proxima.id}`}>{proxima.titulo} →</Link>}
+          {anterior ? <Link to={`${base}/${anterior.id}`}>← {anterior.titulo}</Link> : <span />}
+          {proxima && <Link to={`${base}/${proxima.id}`}>{proxima.titulo} →</Link>}
         </div>
       </article>
     </div>
   );
 }
+
+Licao.propTypes = { base: PropTypes.string, emApp: PropTypes.bool };
 
 export default Licao;

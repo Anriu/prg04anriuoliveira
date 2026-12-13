@@ -1,0 +1,4 @@
+.abas { display: inline-flex; gap: 4px; padding: 4px; margin-bottom: 20px; border-radius: var(--raio-g); background: var(--fundo); box-shadow: var(--sombra-afundado-p); flex-wrap: wrap; }
+.aba { height: 36px; padding: 0 16px; border: none; border-radius: var(--raio-m); background: transparent; color: var(--texto-secundario); font-size: 14px; cursor: pointer; }
+.aba:hover { color: var(--texto); }
+.ativa, .ativa:hover { background: var(--fundo); color: var(--marca-verde); font-weight: 500; box-shadow: var(--sombra-relevo-p); }

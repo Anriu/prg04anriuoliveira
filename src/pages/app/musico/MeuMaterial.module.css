@@ -1,0 +1,7 @@
+.grade { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; align-items: start; }
+.lista { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 14px; }
+.lista li { display: flex; align-items: center; gap: 12px; }
+.lista div { flex: 1; display: flex; flex-direction: column; }
+.lista strong { font-weight: 500; font-size: 14px; }
+.lista small { font-size: 12px; color: var(--texto-secundario); }
+@media (max-width: 900px) { .grade { grid-template-columns: 1fr; } }

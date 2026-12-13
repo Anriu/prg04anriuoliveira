@@ -1,0 +1,14 @@
+.formulario { display: flex; flex-direction: column; gap: 14px; }
+.grade { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.inteira { grid-column: 1 / -1; }
+.rodape { display: flex; justify-content: flex-end; gap: 12px; }
+.linhaToggle { display: flex; justify-content: space-between; align-items: center; min-height: 44px; font-size: 14px; }
+.multi { border: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 8px; }
+.multi legend { font-size: 13px; font-weight: 500; margin-bottom: 6px; }
+.multiLista { display: flex; flex-wrap: wrap; gap: 8px; max-height: 200px; overflow-y: auto; padding: 4px; }
+.opcao { display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: var(--raio-total); background: var(--fundo); box-shadow: var(--sombra-relevo-p); font-size: 13px; cursor: pointer; }
+.opcao input { position: absolute; opacity: 0; pointer-events: none; }
+.opcao:has(input:focus-visible) { outline: 3px solid var(--marca-verde-vivo); outline-offset: 2px; }
+.marcada { background: var(--marca-verde-claro); color: var(--marca-verde); box-shadow: var(--sombra-afundado-p); font-weight: 500; }
+.erro { color: var(--perigo); font-size: 12px; }
+@media (max-width: 560px) { .grade { grid-template-columns: 1fr; } }

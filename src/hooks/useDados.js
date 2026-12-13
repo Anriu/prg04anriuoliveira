@@ -12,7 +12,7 @@ export default function useDados(buscar, dependencias = []) {
   const [carregando, setCarregando] = useState(true);
   const [erro, setErro] = useState(null);
 
-  // eslint-disable-next-line react-hooks/exhaustive-deps
+  // As dependências vêm de quem chama (a função "buscar" é recriada a cada render).
   const recarregar = useCallback(async () => {
     setCarregando(true);
     setErro(null);

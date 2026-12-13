@@ -104,7 +104,7 @@ function FormPessoa({ pessoa, pessoas, instrumentos, aoFechar, aoSalvar }) {
             {temMonitor && (
               <Campo rotulo="Monitor responsável" name="monitorId" value={form.monitorId} onChange={mudar} opcoes={[{ valor: '', rotulo: 'Nenhum' }, ...monitores.map((m) => ({ valor: String(m.id), rotulo: m.nome }))]} />
             )}
-            {temNaipe && <Campo rotulo="Naipe" name="naipe" value={form.naipe} onChange={mudar} opcoes={[{ valor: '', rotulo: 'Escolha' }, ...NAIPES.map((n) => ({ valor: n, rotulo: n }))]} />}
+            {temNaipe && <Campo rotulo="Naipe" name="naipe" value={form.naipe} onChange={mudar} sugestoes={NAIPES} placeholder="Ex.: Clarinetes" dica="Igual ao naipe escrito nas partituras." />}
           </div>
         )}
         {tipo === 'Monitor' && <Campo rotulo="Bolsa (R$)" name="bolsa" value={form.bolsa} onChange={mudar} inputMode="decimal" />}

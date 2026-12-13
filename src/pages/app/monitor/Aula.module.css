@@ -1,0 +1,29 @@
+.migalhas { font-size: 13px; color: var(--texto-secundario); margin-bottom: 8px; }
+.migalhas a { color: var(--texto-secundario); }
+.grade { display: grid; grid-template-columns: 1fr 1.2fr; gap: 24px; align-items: start; }
+.item { display: flex; flex-direction: column; gap: 2px; margin-bottom: 12px; font-size: 14px; }
+.item span { font-size: 12px; color: var(--texto-secundario); }
+.subtitulo { font-size: 14px; margin: 8px 0 10px; }
+.atividades { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 10px; }
+.atividades li { display: flex; justify-content: space-between; gap: 8px; font-size: 14px; }
+.atividades label { display: flex; align-items: center; gap: 10px; cursor: pointer; }
+.atividades input { width: 18px; height: 18px; accent-color: var(--marca-verde); }
+.feita { text-decoration: line-through; color: var(--texto-secundario); }
+.obs { margin-top: 14px; padding: 10px 12px; border-radius: var(--raio-m); background: var(--fundo-tint); font-size: 14px; white-space: pre-wrap; }
+.resumo { display: flex; gap: 6px; font-size: 12px; font-weight: 600; }
+.resumo span { padding: 3px 8px; border-radius: var(--raio-total); }
+.rP { background: var(--marca-verde-claro); color: var(--marca-verde); }
+.rF { background: var(--perigo-claro); color: var(--perigo); }
+.rJ { background: var(--info-claro); color: var(--info); }
+.chamada { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 12px; }
+.chamada li { display: flex; flex-direction: column; gap: 8px; padding-bottom: 12px; border-bottom: 1px solid var(--fundo-tint); }
+.aluno { display: flex; align-items: center; gap: 10px; }
+.nome { flex: 1; font-size: 14px; font-weight: 500; }
+.botoes { display: flex; gap: 6px; }
+.situacao { width: 38px; height: 38px; border: none; border-radius: var(--raio-m); background: var(--fundo); box-shadow: var(--sombra-relevo-p); font-family: var(--fonte-titulo); font-weight: 700; color: var(--texto-secundario); cursor: pointer; }
+.situacao:disabled { cursor: default; }
+.ativoP { background: var(--marca-verde); color: #fff; box-shadow: none; }
+.ativoF { background: var(--perigo); color: #fff; box-shadow: none; }
+.ativoJ { background: var(--info); color: #fff; box-shadow: none; }
+.rodape { display: flex; justify-content: space-between; gap: 12px; margin-top: 16px; flex-wrap: wrap; }
+@media (max-width: 1000px) { .grade { grid-template-columns: 1fr; } }

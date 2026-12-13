@@ -17,3 +17,4 @@ export { default as Filtros } from './Filtros';
 export { default as Busca } from './Busca';
 export { default as Paginacao } from './Paginacao';
 export { default as BotaoIcone } from './BotaoIcone';
+export { default as StatCard } from './StatCard';
